@@ -1,0 +1,56 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #1b3b44;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#minimap-toggle {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 10;
+  padding: 6px 13px;
+  background: #e6d7b2;
+  color: #1f1b16;
+  border: 2.5px solid #1f1b16;
+  border-radius: 4px 7px 5px 6px;
+  box-shadow: 2px 3px 0 rgba(20, 17, 13, 0.55);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: rotate(-1.2deg);
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+#minimap-toggle:active {
+  transform: rotate(-1.2deg) translate(1px, 2px);
+  box-shadow: 1px 1px 0 rgba(20, 17, 13, 0.55);
+}
+
+#minimap-toggle[aria-pressed="false"] {
+  background: #cbb98f;
+  opacity: 0.85;
+}
