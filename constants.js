@@ -72,4 +72,59 @@ export const COLORS = Object.freeze({
   markerMap: '#9e2a2b',
   markerGate: '#5e4b3c',
   markerPlayer: '#d93829',
+  statHealth: '#b3392b',
+  statHunger: '#c98b32',
+  statStamina: '#5b8546',
+  statSanity: '#6b5b95',
+  deepCall: '#2d7a78',
+});
+
+export const NODE_CELL_SIZE = 270;
+export const INTERACT_RADIUS = 118;
+export const HARVEST_COOLDOWN = 0.45;
+export const NODE_RESPAWN_SEC = 120;
+export const CLIFF_EDGE_NODE_DIST = 430;
+export const CAMPFIRE_RADIUS = 290;
+export const CAMPFIRE_DURATION_SEC = 210;
+export const WATERLINE_SANITY_DIST = 480;
+
+export const ITEMS = Object.freeze({
+  driftwood: { id: 'driftwood', name: 'Driftwood', short: 'Wood', color: '#8a6642' },
+  hardwood: { id: 'hardwood', name: 'Hardwood', short: 'H.Wood', color: '#5c3c24' },
+  vines: { id: 'vines', name: 'Vines', short: 'Vines', color: '#4d7a40' },
+  berries: { id: 'berries', name: 'Berries', short: 'Berry', color: '#a8324a', edible: true },
+  tar: { id: 'tar', name: 'Tar', short: 'Tar', color: '#2b2726' },
+  flint: { id: 'flint', name: 'Flint', short: 'Flint', color: '#6e7378' },
+  iron: { id: 'iron', name: 'Iron Ore', short: 'Iron', color: '#7d8a96' },
+  rope: { id: 'rope', name: 'Rope', short: 'Rope', color: '#c4a468' },
+  axe: { id: 'axe', name: 'Axe', short: 'Axe', color: '#8f9aa3', tool: 'axe', maxDurability: 30 },
+  pickaxe: { id: 'pickaxe', name: 'Pickaxe', short: 'Pick', color: '#707b85', tool: 'pickaxe', maxDurability: 28 },
+  torch: { id: 'torch', name: 'Torch', short: 'Torch', color: '#d97a2b', tool: 'torch', maxDurability: 140 },
+  campfire: { id: 'campfire', name: 'Campfire', short: 'Fire', color: '#d9532b', placeable: true },
+});
+
+export const HOTBAR_SLOTS = Object.freeze(['axe', 'pickaxe', 'torch', 'campfire', 'berries', 'rope']);
+
+export const RECIPES = Object.freeze([
+  { id: 'rope', cost: { vines: 3 } },
+  { id: 'axe', cost: { driftwood: 2, flint: 2 } },
+  { id: 'pickaxe', cost: { hardwood: 2, flint: 2, rope: 1 } },
+  { id: 'torch', cost: { driftwood: 2, vines: 2, tar: 1 } },
+  { id: 'campfire', cost: { driftwood: 3, flint: 2 } },
+]);
+
+export const SURVIVAL_CONFIG = Object.freeze({
+  max: 100,
+  hungerDrain: 0.14,
+  starveHealthDrain: 1.5,
+  staminaHarvestCost: 6,
+  staminaRegenIdle: 14,
+  staminaRegenMove: 6,
+  daySanityRegen: 0.25,
+  nightSanityDrain: 0.45,
+  deepCallSanityDrain: 2.4,
+  campfireSanityGain: 3.2,
+  campfireHealthGain: 0.4,
+  berryHunger: 18,
+  berryHealth: 4,
 });
