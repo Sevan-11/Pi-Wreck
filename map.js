@@ -126,7 +126,11 @@ export const SHORTCUT_GATE_POLY = attachBounds([
 ]);
 
 export const BEACH_POLYS = [INNER_BEACH_POLY, SOUTH_COVE_BEACH_POLY, EAST_BEACH_POLY];
-export const FOREST_POLYS = [FOREST_NORTH_POLY, FOREST_SOUTH_POLY];
+export const FOREST_ZONES = Object.freeze({
+  forest_north: FOREST_NORTH_POLY,
+  forest_south: FOREST_SOUTH_POLY,
+});
+export const FOREST_POLYS = Object.values(FOREST_ZONES);
 
 export const SOLID_OBSTACLES = [
   { id: 'western_cliff', kind: 'cliff', poly: WESTERN_CLIFF_POLY, active: true },

@@ -15,27 +15,12 @@ export const DAY_PHASES = Object.freeze({
 export const WORLD_WIDTH = PLAYER_SPEED * HALF_DAY_SEC; // 132300 px
 export const WORLD_HEIGHT = WORLD_WIDTH;                // 132300 px (matches sketch aspect)
 
-// Act 1 POIs aligned to sketch proportions
-export const SHIPWRECK_POS = Object.freeze({
-  x: Math.round(0.41 * WORLD_WIDTH),
-  y: Math.round(0.3515 * WORLD_HEIGHT),
-});
-export const PLAYER_SPAWN = Object.freeze({
-  x: SHIPWRECK_POS.x + 170,
-  y: SHIPWRECK_POS.y - 60,
-});
-export const LIGHTHOUSE_POS = Object.freeze({
-  x: Math.round(0.185 * WORLD_WIDTH),
-  y: Math.round(0.635 * WORLD_HEIGHT),
-});
-export const MAP_SITE_POS = Object.freeze({
-  x: Math.round(0.76 * WORLD_WIDTH),
-  y: Math.round(0.485 * WORLD_HEIGHT),
-});
-export const SHORTCUT_GATE_POS = Object.freeze({
-  x: Math.round(0.635 * WORLD_WIDTH),
-  y: Math.round(0.495 * WORLD_HEIGHT),
-});
+// Act 1 POIs aligned to smoothed updated island polygons
+export const SHIPWRECK_POS = Object.freeze({ x: 54200, y: 46740 });
+export const PLAYER_SPAWN = Object.freeze({ x: 54400, y: 46600 });
+export const LIGHTHOUSE_POS = Object.freeze({ x: 24750, y: 87400 });
+export const MAP_SITE_POS = Object.freeze({ x: 112000, y: 64200 });
+export const SHORTCUT_GATE_POS = Object.freeze({ x: 84000, y: 65500 });
 
 export const TREE_CELL_SIZE = 155;
 export const DETAIL_CELL_SIZE = 210;
