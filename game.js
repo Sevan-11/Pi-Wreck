@@ -1,13 +1,15 @@
 import {
   WORLD_WIDTH,
   WORLD_HEIGHT,
+  DAY_DURATION_SEC,
+  DAY_START_FRACTION,
   FIXED_DT_MAX,
   CAMERA_LERP,
   CAMERA_MARGIN,
   MAX_DPR,
 } from './constants.js';
 import { createPlayer, updatePlayer } from './player.js';
-import { createTerrainCache, drawWorld } from './world.js';
+import { drawWorld, getDayNightState } from './world.js';
 import { createUI } from './ui.js';
 
 const canvas = document.getElementById('game-canvas');
@@ -17,7 +19,6 @@ const toggleBtn = document.getElementById('minimap-toggle');
 let viewW = window.innerWidth;
 let viewH = window.innerHeight;
 
-const terrainCache = createTerrainCache();
 const player = createPlayer();
 const camera = { x: 0, y: 0 };
 
@@ -58,11 +59,17 @@ window.addEventListener('resize', resize);
 
 let lastTime = performance.now();
 let elapsed = 0;
+let worldTime = DAY_START_FRACTION * DAY_DURATION_SEC;
 
 function frame(now) {
   const dt = Math.min((now - lastTime) / 1000, FIXED_DT_MAX);
   lastTime = now;
   elapsed += dt;
+  worldTime += dt;
+
+  const dayNumber = Math.floor(worldTime / DAY_DURATION_SEC) + 1;
+  const dayProgress = (worldTime % DAY_DURATION_SEC) / DAY_DURATION_SEC;
+  const dayState = getDayNightState(dayProgress, dayNumber);
 
   updatePlayer(player, dt, ui.input);
 
@@ -71,8 +78,8 @@ function frame(now) {
   camera.x += (desired.x - camera.x) * blend;
   camera.y += (desired.y - camera.y) * blend;
 
-  drawWorld(ctx, terrainCache, camera, viewW, viewH, player, ui.input.tapTarget, elapsed);
-  ui.draw(ctx, viewW, viewH, player, elapsed);
+  drawWorld(ctx, camera, viewW, viewH, player, ui.input.tapTarget, elapsed, dayState);
+  ui.draw(ctx, viewW, viewH, player, elapsed, dayState);
 
   requestAnimationFrame(frame);
 }
